@@ -1,0 +1,139 @@
+/* Configuracion base para afinar Bootstrap */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+}
+
+.max-width-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Configuracion de la barra lateral */
+.sidebar {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border: 1px solid #e9ecef;
+}
+
+.menu-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-lista li {
+    margin-bottom: 6px;
+}
+
+.menu-lista a {
+    text-decoration: none;
+    color: #495057;
+    font-weight: 500;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+    font-size: 0.95rem;
+}
+
+.menu-lista a:hover {
+    background-color: #f1f3f5;
+    color: #0d6efd;
+}
+
+/* Estilos de los bloques de codigo */
+.code-box {
+    background-color: #212529;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow-x: auto;
+}
+
+.code-box pre {
+    margin: 0;
+    white-space: pre-wrap;       /* Fuerza el salto de línea */
+    word-wrap: break-word;       /* Evita barras de scroll horizontales */
+}
+
+.code-box code {
+    color: #e83e8c;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+}
+
+/* Explicaciones debajo del codigo */
+.explanation {
+    font-style: italic;
+    color: #6c757d;
+    background-color: #f8f9fa;
+    padding: 12px;
+    border-left: 4px solid #0d6efd;
+    border-radius: 0 6px 6px 0;
+    margin-top: 10px;
+}
+
+/* * Ajustes Responsive
+ * Convertimos la barra lateral en un nav horizontal sticky en moviles/tabletas
+ * para que no ocupe toda la pantalla ni tape el texto.
+ */
+/* Botón hamburguesa (burbuja gris flotante) */
+.btn-hamburguesa {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #6c757d; 
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+    z-index: 1060;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.btn-hamburguesa:hover {
+    background-color: #5c636a;
+}
+
+/* Comportamiento del menú en móviles */
+@media (max-width: 991px) {
+    .sidebar {
+        position: fixed;
+        top: auto;
+        bottom: 85px; /* Sale por encima de la burbuja */
+        right: 20px;
+        width: 250px;
+        max-height: 60vh;
+        display: none; /* Oculto hasta que tocas el botón */
+        z-index: 1050;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    }
+
+    .sidebar.mostrar {
+        display: block; /* La clase que añade el JS al hacer clic */
+    }
+
+    .menu-lista {
+        display: block;
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+
+    .menu-lista a {
+        white-space: normal;
+        border-bottom: 1px solid #f1f3f5;
+    }
+}

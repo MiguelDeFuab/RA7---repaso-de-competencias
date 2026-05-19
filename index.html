@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repaso JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body class="bg-light">
+
+    <header class="bg-dark text-white text-center py-4 mb-4 shadow-sm">
+        <h1 class="display-5 fw-bold">Guía de Repaso JavaScript</h1>
+        <p class="lead mb-0">Conceptos básicos y material de estudio para el examen</p>
+    </header>
+
+    <div class="container-fluid max-width-container">
+        <div class="row gx-4">
+
+            <button id="btnHamburguesa" class="btn-hamburguesa d-lg-none">☰</button>
+
+            <aside class="col-lg-3">
+                <nav id="menuSidebar" class="sidebar shadow-sm">
+                    <h5 class="mb-3 px-2 d-none d-lg-block text-primary">Contenidos</h5>
+                    <ul class="menu-lista">
+                        <li><a href="#variables">Variables y tipos</a></li>
+                        <li><a href="#operadores">Operadores</a></li>
+                        <li><a href="#condicionales">Condicionales</a></li>
+                        <li><a href="#bucles">Bucles</a></li>
+                        <li><a href="#arrays">Arrays</a></li>
+                        <li><a href="#funciones">Funciones</a></li>
+                        <li><a href="#dom">DOM</a></li>
+                        <li><a href="#eventos">Eventos</a></li>
+                        <li><a href="#math">Math</a></li>
+                        <li><a href="#strings">Strings</a></li>
+                        <li><a href="#fechas">Fechas</a></li>
+                        <li><a href="#formularios">Formularios</a></li>
+                        <li><a href="#errores">Errores típicos</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="col-lg-9 content-area">
+
+                <section id="variables" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Variables y Tipos</h2>
+                    <p>Las variables nos sirven para guardar información en memoria. En JS actual utilizamos
+                        <strong>let</strong> para declarar variables que van a cambiar de valor y <strong>const</strong>
+                        para valores fijos. Los tipos de datos principales son números, cadenas de texto (String),
+                        booleanos (true o false), null y undefined.</p>
+                    <div class="code-box">
+                        <pre><code>let edad = 25;
+const nombre = "Carlos";
+let estaAprobado = true;</code></pre>
+                    </div>
+                    <p class="explanation">Declaramos una variable edad que puede modificarse, una constante nombre que
+                        dará error si intentamos reasignarla, y una variable de tipo booleano.</p>
+                </section>
+
+                <section id="operadores" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Operadores</h2>
+                    <p>Nos permiten hacer operaciones matemáticas o comparar datos. Tenemos los aritméticos básicos (+,
+                        -, *, /) y los lógicos/comparación. Es importante usar === en lugar de == porque el triple igual
+                        comprueba tanto el valor como el tipo de dato.</p>
+                    <div class="code-box">
+                        <pre><code>let resultado = 10 + 5;
+let comparacionDebil = (5 == "5"); // Devuelve true
+let comparacionEstricta = (5 === "5"); // Devuelve false</code></pre>
+                    </div>
+                    <p class="explanation">En el ejemplo, la comparación estricta devuelve false porque uno es un número
+                        y el otro es texto, aunque su valor aparente sea el mismo.</p>
+                </section>
+
+                <section id="condicionales" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Condicionales</h2>
+                    <p>Las estructuras condicionales permiten que nuestro programa tome decisiones. Usamos if, else if y
+                        else para ejecutar un bloque de código u otro dependiendo de si una condición es verdadera.</p>
+                    <div class="code-box">
+                        <pre><code>let notaFinal = 6;
+
+if (notaFinal >= 5) {
+    console.log("Aprobado");
+} else {
+    console.log("Suspendido");
+}</code></pre>
+                    </div>
+                    <p class="explanation">El programa evalúa si la nota es mayor o igual a 5. Como la nota es 6, la
+                        condición se cumple y muestra "Aprobado" en la consola.</p>
+                </section>
+
+                <section id="bucles" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Bucles</h2>
+                    <p>Sirven para repetir código sin tener que escribirlo varias veces. El bucle for es muy útil cuando
+                        sabemos exactamente cuántas veces queremos repetir algo. El while se usa cuando dependemos de
+                        una condición que cambiará más adelante.</p>
+                    <div class="code-box">
+                        <pre><code>for (let i = 0; i < 5; i++) {
+    console.log("Iteración " + i);
+}</code></pre>
+                    </div>
+                    <p class="explanation">Declaramos un contador i que empieza en 0. El bucle se repite mientras i sea
+                        menor que 5, y en cada vuelta le sumamos 1. Imprimirá del 0 al 4.</p>
+                </section>
+
+                <section id="arrays" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Arrays</h2>
+                    <p>Un array es una estructura que nos permite almacenar varios datos en una misma variable. Cada
+                        elemento tiene una posición (índice) que siempre empieza por el 0.</p>
+                    <div class="code-box">
+                        <pre><code>let colores = ["Rojo", "Verde", "Azul"];
+colores.push("Amarillo"); 
+console.log(colores[0]); // Muestra Rojo</code></pre>
+                    </div>
+                    <p class="explanation">Creamos un array con tres colores. Luego usamos el método push para añadir un
+                        nuevo elemento al final de la lista. Al acceder al índice 0, sacamos el primer elemento.</p>
+                </section>
+
+                <section id="funciones" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Funciones</h2>
+                    <p>Las funciones agrupan un bloque de código para que podamos llamarlo cuando lo necesitemos. Pueden
+                        recibir parámetros y devolver un resultado usando return.</p>
+                    <div class="code-box">
+                        <pre><code>function calcularDoble(numero) {
+    return numero * 2;
+}
+
+let resultado = calcularDoble(4);</code></pre>
+                    </div>
+                    <p class="explanation">Definimos una función que recibe un valor y lo multiplica por dos. Al
+                        llamarla pasándole un 4, la variable resultado guardará un 8.</p>
+                </section>
+
+                <section id="dom" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">DOM</h2>
+                    <p>El DOM (Document Object Model) es la representación que hace el navegador del HTML. Con
+                        JavaScript podemos seleccionar elementos de la página y modificarlos en tiempo real.</p>
+                    <div class="code-box">
+                        <pre><code>let parrafo = document.querySelector("#miParrafo");
+parrafo.textContent = "Texto modificado desde JS";
+parrafo.classList.add("texto-destacado");</code></pre>
+                    </div>
+                    <p class="explanation">Buscamos un elemento por su ID, le cambiamos el texto que contiene y le
+                        añadimos una clase CSS nueva.</p>
+                </section>
+
+                <section id="eventos" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Eventos</h2>
+                    <p>Los eventos son interacciones del usuario con la página web, como clics o mover el ratón.
+                        Capturamos estas interacciones usando addEventListener.</p>
+                    <div class="code-box">
+                        <pre><code>let botonAccion = document.getElementById("btnAccion");
+
+botonAccion.addEventListener("click", function() {
+    console.log("El usuario hizo clic");
+});</code></pre>
+                    </div>
+                    <p class="explanation">Seleccionamos un botón y le asignamos un escuchador de eventos. Cuando ocurra
+                        un click, ejecutará la función que imprime el mensaje.</p>
+                </section>
+
+                <section id="math" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Math</h2>
+                    <p>El objeto Math incluye propiedades y métodos matemáticos que vienen por defecto en JS. Es
+                        indispensable para redondear números o generar números aleatorios.</p>
+
+                    <div class="bg-light p-3 rounded border mb-3">
+                        <p class="mb-2 text-muted fw-bold">Prueba interactiva:</p>
+                        <button id="btnGenerarDado" class="btn btn-primary">Tirar el dado</button>
+                        <span id="resultadoDado" class="ms-3 fw-bold fs-5 text-secondary">--</span>
+                    </div>
+
+                    <div class="code-box">
+                        <pre><code>let tirada = Math.floor(Math.random() * 6) + 1;</code></pre>
+                    </div>
+                    <p class="explanation">Math.random() genera un decimal entre 0 y 0.99. Al multiplicarlo por 6 y
+                        redondear hacia abajo con floor, obtenemos un rango del 0 al 5. Sumando 1, logramos el efecto de
+                        un dado (1 a 6).</p>
+                </section>
+
+                <section id="strings" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Strings</h2>
+                    <p>Las cadenas de texto tienen métodos propios muy útiles para limpiar y dar formato a los datos que
+                        introducen los usuarios.</p>
+
+                    <div class="bg-light p-3 rounded border mb-3">
+                        <p class="mb-2 text-muted fw-bold">Prueba interactiva:</p>
+                        <div class="d-flex gap-2">
+                            <input type="text" id="inputPalabra" class="form-control w-50"
+                                placeholder="Escribe en minúsculas">
+                            <button id="btnMayusculas" class="btn btn-primary">Convertir</button>
+                        </div>
+                        <p id="salidaMayusculas" class="mt-2 mb-0 fw-bold"></p>
+                    </div>
+
+                    <div class="code-box">
+                        <pre><code>let texto = "javascript";
+let mayusculas = texto.toUpperCase();
+console.log(mayusculas); // JAVASCRIPT</code></pre>
+                    </div>
+                    <p class="explanation">Utilizamos el método toUpperCase() que coge todo el string original y
+                        devuelve una copia con todos los caracteres en mayúsculas.</p>
+                </section>
+
+                <section id="fechas" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Fechas</h2>
+                    <p>Para trabajar con fechas y horas instanciamos un objeto Date. Hay que recordar que en JS los
+                        meses se cuentan desde el índice 0 (Enero es 0, Diciembre es 11).</p>
+                    <div class="code-box">
+                        <pre><code>let fechaActual = new Date();
+let ano = fechaActual.getFullYear();
+let mes = fechaActual.getMonth(); </code></pre>
+                    </div>
+                    <p class="explanation">Creamos un objeto fecha con el instante actual del sistema y mediante sus
+                        métodos extraemos el año completo y el número del mes.</p>
+                </section>
+
+                <section id="formularios" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Formularios</h2>
+                    <p>Controlar formularios con JS es clave para validar datos antes de enviarlos al servidor. El punto
+                        crítico es prevenir la recarga de la página.</p>
+
+                    <div class="bg-light p-3 rounded border mb-3">
+                        <p class="mb-2 text-muted fw-bold">Prueba interactiva:</p>
+                        <form id="formDemo" class="d-flex flex-column gap-2" style="max-width: 300px;">
+                            <input type="text" id="campoNombre" class="form-control" placeholder="Introduce tu nombre"
+                                required>
+                            <button type="submit" class="btn btn-success">Procesar registro</button>
+                        </form>
+                        <div id="mensajeForm" class="alert mt-3 d-none mb-0"></div>
+                    </div>
+
+                    <div class="code-box">
+                        <pre><code>formulario.addEventListener("submit", function(evento) {
+    evento.preventDefault(); 
+    let valorInput = input.value;
+});</code></pre>
+                    </div>
+                    <p class="explanation">Capturamos el evento submit. Lo primero es llamar a preventDefault() para que
+                        el navegador no refresque la web, y luego leemos el valor de los campos usando la propiedad
+                        .value.</p>
+                </section>
+
+                <section id="errores" class="bg-white p-4 rounded shadow-sm mb-4">
+                    <h2 class="text-primary border-bottom pb-2">Errores Típicos</h2>
+                    <p>Al programar suelen aparecer excepciones comunes que detienen la ejecución del script. Conocerlos
+                        ayuda a debuggear más rápido viendo la consola del navegador.</p>
+                    <div class="code-box">
+                        <pre><code>// ReferenceError: ocurre cuando usamos una variable que no existe
+console.log(variableNoDefinida);
+
+// TypeError: llamar a un método que no corresponde al tipo de dato
+let numero = 10;
+numero.toUpperCase(); // Da error porque no es un string</code></pre>
+                    </div>
+                    <p class="explanation">El código muestra dos de los errores más comunes: intentar acceder a memoria
+                        no asignada e intentar usar una función de texto sobre un número.</p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-4">
+        <p class="mb-0 small">RA7 - repaso de competencias</p>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
